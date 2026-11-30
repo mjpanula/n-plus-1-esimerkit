@@ -1,0 +1,9 @@
+# Käynnistys: docker compose up --build   (tai: podman compose up --build)
+# Avaa selaimessa http://localhost:8083  (tunnus: hei / maailma)
+services:
+  python:
+    build: .
+    ports:
+      - "8083:8083"
+    environment:
+      SECRET_KEY: "vaihda-tama-tuotannossa"

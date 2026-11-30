@@ -1,0 +1,8 @@
+# Riippuvuudet (dependencies), vastaa Springin pom.xml:ää.
+fastapi==0.165.0          # web-kehys (web framework), vrt. Spring MVC
+uvicorn==0.55.0           # ASGI-palvelin, vrt. upotettu Tomcat
+sqlalchemy==2.1.9         # ORM, vrt. JPA/Hibernate
+jinja2==3.1.6             # templaatit, vrt. Thymeleaf
+itsdangerous==2.2.0       # allekirjoitetut istuntoevästeet (SessionMiddleware)
+python-multipart==0.0.34  # lomakedatan (form data) jäsentäminen
+bcrypt==5.0.0             # salasanatiivisteet, vrt. BCryptPasswordEncoder

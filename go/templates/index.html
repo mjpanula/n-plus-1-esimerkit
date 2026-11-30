@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{{/* Go:n html/template. {{.Kenttä}} tulostaa arvon HTML-escapattuna,
+     {{range}} toistaa (vrt. Thymeleafin th:text ja th:each). */}}
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <title>Names and addresses (Go)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>Names and addresses <small>(Go net/http + GORM)</small></h1>
+    <form action="/logout" method="post"><button>Kirjaudu ulos</button></form>
+    <nav>
+        <a href="/naive">/naive – N+1</a>
+        <a href="/">/ – eager (Joins)</a>
+        <a href="/sql">/sql – oma SQL JOIN</a>
+        <a href="/batch">/batch – erähaku (Preload)</a>
+    </nav>
+</header>
+<main>
+    <div class="intro">
+        <h2>{{.Title}}</h2>
+        <p>{{.Description}}</p>
+        <p>Käyntejä tämän istunnon (session) aikana: <b>{{.Visits}}</b></p>
+    </div>
+
+    <ul class="persons">
+        {{range .Persons}}<li>{{.FirstName}} {{.LastName}} lives at <span>{{.Address.Street}}</span></li>
+        {{end}}
+    </ul>
+
+    {{/* Go:ssa kaikki kyselyt on jo ajettu ennen renderöintiä (ei laiskaa
+         latausta), mutta rakenne on sama kuin muissa esimerkeissä. */}}
+    <section class="stats">
+        Tämän sivun lataus ajoi <strong>{{.Queries.Count}}</strong> SQL-kyselyä.
+        <details>
+            <summary>Ensimmäiset kyselyt</summary>
+            <ol>{{range .Queries.First 5}}<li><code>{{.}}</code></li>{{end}}</ol>
+        </details>
+    </section>
+</main>
+</body>
+</html>

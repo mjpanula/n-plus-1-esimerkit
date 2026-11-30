@@ -1,0 +1,9 @@
+# Käynnistys: docker compose up --build   (tai: podman compose up --build)
+# Avaa selaimessa http://localhost:8084  (tunnus: hei / maailma)
+services:
+  express:
+    build: .
+    ports:
+      - "8084:8084"
+    environment:
+      SESSION_SECRET: "vaihda-tama-tuotannossa"

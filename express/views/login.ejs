@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <title>Kirjaudu (Express)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<form class="login" method="post" action="/login">
+    <h1>Kirjaudu sisään</h1>
+    <% if (error) { %><p class="error">Väärä käyttäjätunnus tai salasana.</p><% } %>
+    <label>Käyttäjätunnus <input name="username" autofocus></label>
+    <label>Salasana <input name="password" type="password"></label>
+    <button>Kirjaudu</button>
+    <small>Testitunnus: hei / maailma</small>
+</form>
+</body>
+</html>

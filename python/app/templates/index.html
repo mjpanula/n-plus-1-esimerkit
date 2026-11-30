@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{# Jinja2-templaatti. {{ ... }} tulostaa arvon (automaattisesti HTML-escapattuna),
+   {% ... %} on ohjausrakenne. Vrt. Thymeleafin th:text ja th:each. #}
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <title>Names and addresses (Python)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>Names and addresses <small>(FastAPI + SQLAlchemy)</small></h1>
+    <form action="/logout" method="post"><button>Kirjaudu ulos</button></form>
+    <nav>
+        <a href="/naive">/naive – N+1</a>
+        <a href="/">/ – eager (joinedload)</a>
+        <a href="/sql">/sql – oma SQL JOIN</a>
+        <a href="/batch">/batch – erähaku (selectinload)</a>
+    </nav>
+</header>
+<main>
+    <div class="intro">
+        <h2>{{ title }}</h2>
+        <p>{{ description }}</p>
+        <p>Käyntejä tämän istunnon (session) aikana: <b>{{ visits }}</b></p>
+    </div>
+
+    <ul class="persons">
+        {# /naive: person.address.street laukaisee laiskan latauksen täällä! #}
+        {% for person in persons %}
+        <li>{{ person.first_name }} {{ person.last_name }} lives at <span>{{ person.address.street }}</span></li>
+        {% endfor %}
+    </ul>
+
+    {# Kyselyt luetaan vasta listan jälkeen, kun laiskat lataukset on tehty. #}
+    {% set executed = queries() %}
+    <section class="stats">
+        Tämän sivun lataus ajoi <strong>{{ executed | length }}</strong> SQL-kyselyä.
+        <details>
+            <summary>Ensimmäiset kyselyt</summary>
+            <ol>{% for q in executed[:5] %}<li><code>{{ q }}</code></li>{% endfor %}</ol>
+        </details>
+    </section>
+</main>
+</body>
+</html>

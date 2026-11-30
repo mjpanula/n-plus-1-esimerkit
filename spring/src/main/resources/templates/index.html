@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  Thymeleaf-templaatti. th:-alkuiset attribuutit ovat Thymeleafin ilmaisuja.
+  Vastineet: Jinja2 (Python), EJS (Node), html/template (Go), Hiccup (Clojure).
+-->
+<html lang="fi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Names and addresses (Spring)</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<header>
+    <h1>Names and addresses <small>(Spring Boot + JPA/Hibernate)</small></h1>
+    <!-- th:action lisää lomakkeeseen automaattisesti CSRF-tunnisteen -->
+    <form th:action="@{/logout}" method="post"><button>Kirjaudu ulos</button></form>
+    <nav>
+        <a href="/naive">/naive – N+1</a>
+        <a href="/">/ – eager (EntityGraph)</a>
+        <a href="/sql">/sql – JOIN FETCH</a>
+        <a href="/batch">/batch – erähaku (IN)</a>
+    </nav>
+</header>
+<main>
+    <div class="intro">
+        <h2 th:text="${title}">Strategia</h2>
+        <p th:text="${description}">Kuvaus</p>
+        <p>Käyntejä tämän istunnon (session) aikana: <b th:text="${visits}">0</b></p>
+    </div>
+
+    <ul class="persons">
+        <!-- /naive: person.address.street laukaisee laiskan latauksen täällä! -->
+        <li th:each="person : ${persons}">
+            <span th:text="${person.firstName}">first</span>
+            <span th:text="${person.lastName}">last</span>
+            lives at
+            <span th:text="${person.address.street}">street</span>
+        </li>
+    </ul>
+
+    <!-- Laskuri luetaan vasta tässä, listan jälkeen (ks. QueryStats.java). -->
+    <section class="stats">
+        Tämän sivun lataus ajoi <strong th:text="${queryStats.count}">0</strong> SQL-kyselyä.
+        <details>
+            <summary>Ensimmäiset kyselyt</summary>
+            <ol><li th:each="q : ${queryStats.firstQueries}"><code th:text="${q}">sql</code></li></ol>
+        </details>
+    </section>
+</main>
+</body>
+</html>

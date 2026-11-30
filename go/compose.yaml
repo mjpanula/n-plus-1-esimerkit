@@ -1,0 +1,7 @@
+# Käynnistys: docker compose up --build   (tai: podman compose up --build)
+# Avaa selaimessa http://localhost:8082  (tunnus: hei / maailma)
+services:
+  go:
+    build: .
+    ports:
+      - "8082:8082"

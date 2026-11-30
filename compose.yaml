@@ -1,0 +1,23 @@
+# Kaikki viisi esimerkkiä kerralla:
+#   docker compose up --build        (tai: podman compose up --build)
+# Yksittäinen esimerkki:
+#   docker compose up --build python
+#
+# Jokaisella projektilla on myös oma compose.yaml omassa kansiossaan.
+# Tunnus kaikissa: hei / maailma
+services:
+  spring:          # http://localhost:8081
+    build: ./spring
+    ports: ["8081:8081"]
+  go:              # http://localhost:8082
+    build: ./go
+    ports: ["8082:8082"]
+  python:          # http://localhost:8083
+    build: ./python
+    ports: ["8083:8083"]
+  express:         # http://localhost:8084
+    build: ./express
+    ports: ["8084:8084"]
+  clojure:         # http://localhost:8085
+    build: ./clojure
+    ports: ["8085:8085"]

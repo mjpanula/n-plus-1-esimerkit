@@ -1,0 +1,7 @@
+# Käynnistys: docker compose up --build   (tai: podman compose up --build)
+# Avaa selaimessa http://localhost:8081  (tunnus: hei / maailma)
+services:
+  spring:
+    build: .
+    ports:
+      - "8081:8081"
